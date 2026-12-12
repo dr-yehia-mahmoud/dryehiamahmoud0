@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لوحة تحكم الدكتور يحيى محمود (الإدارة)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+        <div class="nav-brand">⚙️ لوحة تحكم د. يحيى محمود (الإدارة)</div>
+        <a href="dashboard.html" class="btn-card" style="width: auto;">معاينة المنصة كطالب 👁️</a>
+    </nav>
+    <main class="container">
+        <div class="panel">
+            <h2 style="color: var(--primary-light); margin-bottom: 16px;">مرحباً دكتور يحيى — إدارة المحاضرات والطلاب</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                <div class="kpi-card">
+                    <span class="kpi-label">إجمالي الطلاب المسجلين</span>
+                    <span class="kpi-value">1,420</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">المحاضرات النشطة</span>
+                    <span class="kpi-value">8</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">غرف التركيز الفعالة</span>
+                    <span class="kpi-value">15</span>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-light); margin-bottom: 12px;">➕ إضافة محاضرة جديدة للمنصة:</h3>
+            <form onsubmit="event.preventDefault(); alert('تم إضافة المحاضرة بنجاح للمنصة!');">
+                <div class="input-group">
+                    <label>عنوان المحاضرة</label>
+                    <input type="text" placeholder="مثال: المحاضرة 3: المراجعة الشاملة" required>
+                </div>
+                <div class="input-group">
+                    <label>رابط الفيديو (YouTube / Vimeo)</label>
+                    <input type="url" placeholder="https://..." required>
+                </div>
+                <button type="submit" class="btn-primary">نشر المحاضرة للطلاب 🚀</button>
+            </form>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منصة الدكتور يحيى محمود - لوحة التحكم الشاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- الشريط العلوي ميقات الصلاة والتذكير -->
+    <div class="top-prayer-bar">
+        <div class="prayer-info">
+            ⏱️ الصلاة القادمة: <span id="header-prayer-time">الظهر 12:15 م</span>
+        </div>
+        <div class="daily-reminder">
+            🌸 رسالة اليوم: "ابدأ يومك بالتوكل على الله، فالمشوار طويل والإنجاز يبدأ بأسئلة اليوم!"
+        </div>
+    </div>
+
+    <!-- شريط التنقل الرئيسي -->
+    <nav class="navbar">
+        <div class="nav-brand">🎓 منصة الدكتور يحيى محمود الرقمية</div>
+        <div class="user-menu">
+            <span>أهلاً بك يا <strong id="student-name" style="color: var(--primary-light);">الطالب</strong> 👋</span>
+            <button id="logout-btn" class="btn-logout">تسجيل الخروج 🚪</button>
+        </div>
+    </nav>
+
+    <!-- شريط القنوات التفاعلي -->
+    <div class="channels-nav-container">
+        <ul class="channels-list">
+            <li><button class="channel-btn active" onclick="switchTab('lectures')">📚 المحاضرات</button></li>
+            <li><button class="channel-btn" onclick="switchTab('rooms')">🎧 غرف التركيز (١٥)</button></li>
+            <li><button class="channel-btn" onclick="switchTab('timer')">⏱️ المؤقت البومودورو</button></li>
+            <li><button class="channel-btn" onclick="switchTab('adhkar')">🤲 الأذكار اليومية</button></li>
+            <li><button class="channel-btn" onclick="switchTab('wird')">📖 الورد اليومي</button></li>
+            <li><button class="channel-btn" onclick="switchTab('leaderboard')">🏆 الترتيب العام</button></li>
+            <li><button class="channel-btn" onclick="switchTab('community')">💬 المجتمع الطلابي</button></li>
+            <li><button class="channel-btn" onclick="switchTab('schedule')">📅 جدولي الأسبوعي</button></li>
+            <li><button class="channel-btn" onclick="switchTab('accumulated')">📚 المتراكم والخطة</button></li>
+            <li><button class="channel-btn" onclick="switchTab('profile')">👤 ملفي الشخصي</button></li>
+        </ul>
+    </div>
+
+    <main class="container">
+        <!-- شريط الإحصائيات الفردية للطالب (تبدأ بـ 0 للحساب الجديد) -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-label">ساعات التركيز المسجلة</span>
+                <span class="kpi-value" id="kpi-focus-hours">0.0 ساعة</span>
+                <span class="kpi-note">من جلسات المؤقت وغرف التركيز</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">المحاضرات المكتملة</span>
+                <span class="kpi-value" id="kpi-lectures">0 / 8</span>
+                <span class="kpi-note">متابعة شرح المنهج الحالية</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">نقاط الترتيب والمستوى</span>
+                <span class="kpi-value" id="kpi-points">0 نقطة</span>
+                <span class="kpi-note">المستوى 1 (بداية المشوار 🚀)</span>
+            </div>
+        </div>
+
+        <!-- واجهة غرفة التركيز النشطة (تظهر فور الانضمام لأي غرفة) -->
+        <div id="active-room-dashboard" class="active-focus-dashboard" style="display: none;">
+            <div class="room-header">
+                <div>
+                    <h2 id="active-room-title" style="color: var(--primary-light);">غرفة التركيز</h2>
+                    <p id="active-room-desc" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+                    <span id="active-room-buddies" style="color: var(--accent); font-weight: 700; font-size: 0.88rem;"></span>
+                </div>
+                <button class="btn-danger" onclick="leaveRoom()">مغادرة الغرفة وإنهاء الجلسة 🚪</button>
+            </div>
+
+            <!-- عداد التركيز التفاعلي للجلسة -->
+            <div class="timer-display-box">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">⏱️ وقت التركيز المتواصل في هذه الجلسة</p>
+                <div id="room-timer-clock" class="timer-clock">00:00</div>
+                <div class="timer-controls">
+                    <button class="btn-card" onclick="startRoomTimer()">بدء التركيز ▶️</button>
+                    <button class="btn-card" onclick="clearInterval(studentData.roomTimerInterval)">إيقاف مؤقت ⏸️</button>
+                </div>
+            </div>
+
+            <!-- أصوات خلفية التركيز والمذاكرة -->
+            <div class="audio-controls">
+                <span style="font-weight: 700; color: var(--primary-light);">🎧 أصوات المذاكرة:</span>
+                <button class="btn-card" style="width: auto;" onclick="playAudioAmbiance('rain')">مطر 🌧️</button>
+                <button class="btn-card" style="width: auto;" onclick="playAudioAmbiance('waves')">أمواج البحر 🌊</button>
+                <button class="btn-card" style="width: auto;" onclick="playAudioAmbiance('noise')">ضوضاء بيضاء 🎧</button>
+                <button class="btn-danger" style="width: auto;" onclick="stopAudioAmbiance()">إيقاف 🔇</button>
+            </div>
+
+            <!-- قائمة أهداف الجلسة -->
+            <div class="panel" style="background: rgba(0,0,0,0.2);">
+                <h3 style="color: var(--primary-light); margin-bottom: 12px;">🎯 قائمة مهامك وأهدافك في هذه الجلسة:</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 14px;">
+                    <input type="text" id="session-task-input" placeholder="اكتب الهدف الذي تريد إنجازه في هذه الجلسة..." style="flex: 1; padding: 10px; background: var(--bg-dark); border: 1px solid var(--border-color); color: #fff; border-radius: var(--radius-sm);">
+                    <button class="btn-primary" style="width: auto;" onclick="addSessionTask()">إضافة ➕</button>
+                </div>
+                <div id="session-tasks-list"></div>
+            </div>
+        </div>
+
+        <!-- قسم المحاضرات المتاحة -->
+        <section id="tab-lectures" class="tab-content">
+            <header class="dashboard-header">
+                <h1>📚 المحاضرات والدورات المتاحة</h1>
+                <div class="search-bar">
+                    <input type="text" id="search-input" onkeyup="filterLectures()" placeholder="🔍 ابحث عن عنوان المحاضرة...">
+                </div>
+            </header>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="card-badge">محاضرة جديدة</div>
+                    <h3 class="lecture-title">المحاضرة 1: مقدمة الأساسيات والعموميات</h3>
+                    <p>شرح تفصيلي شامل لكافة المبادئ والتطبيقات الأساسية للثانوية العامة.</p>
+                    <div class="card-meta">⏱️ المدة: 45 دقيقة | 📄 ملزمة PDF مرفقة</div>
+                    <div class="card-actions">
+                        <a href="lecture-view.html" class="btn-card">مشاهدة المحاضرة 🎬</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="card-badge">تطبيق عملي</div>
+                    <h3 class="lecture-title">المحاضرة 2: التمارين المتقدمة وحل المسائل</h3>
+                    <p>حل مراجعات شاملة ومسائل اختيار من متعدد للامتحانات النهائية.</p>
+                    <div class="card-meta">⏱️ المدة: 60 دقيقة | 📝 اختبار تفاعلي</div>
+                    <div class="card-actions">
+                        <a href="lecture-view.html" class="btn-card">مشاهدة المحاضرة 🎬</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم غرف التركيز الـ 15 التفاعلية -->
+        <section id="tab-rooms" class="tab-content" style="display: none;">
+            <div class="panel">
+                <h2 class="panel-title">🎧 غرف التركيز التفاعلية المجهزة (١٥ غرفة)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">اختر الغرفة المناسبة لشعبتك أو نمط مذاكرتك، وانضم فوراً للمذاكرة مع زملائك بأعلى درجات الانضباط!</p>
+                <div class="rooms-grid" id="rooms-grid-container"></div>
+            </div>
+        </section>
+
+        <!-- قسم الأذكار والورد -->
+        <section id="tab-adhkar" class="tab-content" style="display: none;">
+            <div class="panel">
+                <h2 class="panel-title">🤲 الأذكار اليومية والزاد الإيماني</h2>
+                <div style="line-height: 2; font-size: 1.1rem; background: var(--surface); padding: 20px; border-radius: var(--radius-md);">
+                    <p>✨ <strong>أذكار الصباح والمساء:</strong></p>
+                    <p>• "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ لا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لا شَرِيكَ لَهُ..."</p>
+                    <p>• "اللَّهُمَّ بَارِكْ لِي فِي وَقْتِي وَمَذَاكَرَتِي وَافْتَحْ عَلَيَّ فُتُوحَ الْعَارِفِينَ."</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.channel-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const targetTab = document.getElementById('tab-' + tabName);
+            if (targetTab) targetTab.style.display = 'block';
+
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

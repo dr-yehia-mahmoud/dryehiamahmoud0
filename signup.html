@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منصة الدكتور يحيى محمود - إنشاء حساب جديد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="login-container">
+        <div class="logo-area">
+            <h2>🎓 إنشاء حساب جديد</h2>
+            <p>انضم الآن لمنصة الدكتور يحيى محمود وبدء رحلة التميز</p>
+        </div>
+        <form id="signup-form" class="login-form">
+            <div class="input-group">
+                <label>👤 الاسم الثلاثي/الرباعي</label>
+                <input type="text" id="fullname" placeholder="أدخل اسمك بالكامل" required>
+            </div>
+            <div class="input-group">
+                <label>📱 رقم الموبايل</label>
+                <input type="tel" id="phone" placeholder="أدخل رقم الموبايل" required>
+            </div>
+            <div class="input-group">
+                <label>📚 المرحلة الدراسية</label>
+                <select id="grade" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1.5px solid var(--border-color); color: #fff; border-radius: var(--radius-sm);">
+                    <option value="الثالث الثانوي">الصف الثالث الثانوي (3 ثانوي)</option>
+                    <option value="الثاني الثانوي">الصف الثاني الثانوي (2 ثانوي)</option>
+                    <option value="الأول الثانوي">الصف الأول الثانوي (1 ثانوي)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>🔒 كلمة السر</label>
+                <input type="password" id="signup-password" placeholder="أنشئ كلمة سر قوية" required>
+            </div>
+            <div class="input-group">
+                <label>🔑 تأكيد كلمة السر</label>
+                <input type="password" id="confirm-password" placeholder="أعد كتابة كلمة السر" required>
+            </div>
+            <button type="submit" class="btn-primary">إنشاء الحساب والدخول فوراً 🚀</button>
+        </form>
+        <div class="auth-footer">
+            <p>لديك حساب بالفعل؟ <a href="index.html">تسجيل الدخول</a></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
